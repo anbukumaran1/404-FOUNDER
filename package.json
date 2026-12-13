@@ -1,0 +1,16 @@
+{
+  "name": "404-studioz",
+  "version": "1.0.0",
+  "private": true,
+  "description": "404 STUDIOZ — Creative studio site with Firebase Firestore & Vercel Serverless Backend",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "test:api": "node scripts/smoke-test.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.2"
+  }
+}

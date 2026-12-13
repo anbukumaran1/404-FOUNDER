@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>404 STUDIOZ — Studio Desk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e0231c;--rt:#ff5a4e;--ink:#e6eae9;--mute:#a3adb3;--ln:rgba(223,227,225,.16);--bg:#070b12;--card:rgba(12,18,28,.88);--f:"Onest",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 82% 10%,rgba(224,35,28,.16),transparent 36%),var(--bg);color:var(--ink);font:300 16px/1.6 var(--f);min-height:100vh}
+.wrap{max-width:1240px;margin:0 auto;padding:28px clamp(16px,4vw,48px) 64px}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid var(--ln);margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 18px var(--red)}
+h1{margin:0;font:500 20px/1.2 var(--f);letter-spacing:.18em;text-transform:uppercase}
+.sub{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:1px solid var(--red);border-radius:6px;padding:11px 18px;font:600 12px var(--f);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn.g{background:transparent;border-color:var(--ln);color:var(--ink)}
+.btn:hover{filter:brightness(1.12)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:22px}
+.auth{max-width:440px;margin:10vh auto}
+input,select,textarea{width:100%;background:rgba(5,8,13,.85);color:#fff;border:1px solid #35404b;border-radius:8px;padding:11px 13px;font:300 15px var(--f)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rt)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat b{display:block;font:400 32px/1.1 var(--f)}
+.stat span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:transparent;border:1px solid var(--ln);color:var(--mute);border-radius:99px;padding:7px 14px;font:500 12px var(--f);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.chip.on{border-color:var(--red);color:#fff;background:rgba(224,35,28,.16)}
+.list{display:grid;gap:14px}
+.item{display:grid;gap:12px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.ref{font:600 13px var(--f);letter-spacing:.14em;color:var(--rt)}
+.meta{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute)}
+.desc{margin:0;white-space:pre-wrap;color:#d6dddd;background:rgba(5,8,13,.55);padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.06)}
+.actions{display:grid;grid-template-columns:200px 1fr auto;gap:10px;align-items:start}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.idea-tag{border:1px solid rgba(255,90,78,.35);background:rgba(224,35,28,.1);color:#ffd08a;padding:5px 12px;border-radius:99px;font-size:13px;letter-spacing:.08em}
+.err{color:#ff9a8d;font-size:14px;margin-top:8px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/"><span class="dot"></span><div><h1>404 STUDIOZ</h1><div class="sub">Studio Desk &amp; Enquiries</div></div></a>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="btn g" href="/">View Live Site</a>
+      <button class="btn g" id="logoutBtn" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <section id="loginView" class="card auth">
+    <h2 style="margin:0 0 6px;font-weight:400">Admin Access</h2>
+    <p style="margin:0 0 18px;color:var(--mute);font-size:14px">Enter your <code>ADMIN_API_KEY</code> to manage Firebase enquiries.</p>
+    <form id="loginForm" style="display:grid;gap:12px">
+      <input id="keyInput" type="password" placeholder="Admin API Key" required autocomplete="current-password">
+      <button class="btn" type="submit">Unlock Studio Desk</button>
+      <div id="loginErr" class="err"></div>
+    </form>
+  </section>
+
+  <main id="deskView" hidden>
+    <div class="stats">
+      <div class="card stat"><b id="sTotal">0</b><span>Total Enquiries</span></div>
+      <div class="card stat"><b id="sNew">0</b><span>New</span></div>
+      <div class="card stat"><b id="sActive">0</b><span>Quoted / Active</span></div>
+      <div class="card stat"><b id="sIdeas">0</b><span>Recent Lit Ideas</span></div>
+    </div>
+
+    <div class="card" style="margin-bottom:22px">
+      <div class="sub">Recent Lake Ideas ("Name your idea")</div>
+      <div class="ideas" id="ideasBox"><span style="color:var(--mute);font-size:14px">Loading...</span></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips" id="filters">
+        <button class="chip on" data-st="">All</button>
+        <button class="chip" data-st="new">New</button>
+        <button class="chip" data-st="contacted">Contacted</button>
+        <button class="chip" data-st="quoted">Quoted</button>
+        <button class="chip" data-st="in_progress">In Progress</button>
+        <button class="chip" data-st="completed">Completed</button>
+        <button class="chip" data-st="archived">Archived</button>
+      </div>
+      <button class="btn g" id="refreshBtn">Refresh</button>
+    </div>
+
+    <div class="list" id="list"></div>
+  </main>
+</div>
+
+<script>
+const STORAGE_KEY = "404_admin_key";
+const $ = s => document.querySelector(s);
+let currentStatus = "";
+let allItems = [];
+
+function getKey() { return sessionStorage.getItem(STORAGE_KEY) || ""; }
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, {
+    ...opts,
+    headers: {
+      "Content-Type": "application/json",
+      "x-admin-key": getKey(),
+      ...(opts.headers || {})
+    }
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.ok) throw new Error(data.error || "Request failed");
+  return data;
+}
+
+function escapeHtml(str) {
+  return String(str || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+async function loadDesk() {
+  const [enqData, ideasData] = await Promise.all([
+    api("/api/enquiries?limit=100"),
+    api("/api/ideas").catch(() => ({ recent: [] }))
+  ]);
+
+  allItems = enqData.enquiries || [];
+  const ideas = ideasData.recent || [];
+
+  $("#sTotal").textContent = allItems.length;
+  $("#sNew").textContent = allItems.filter(x => x.status === "new").length;
+  $("#sActive").textContent = allItems.filter(x => x.status === "quoted" || x.status === "in_progress").length;
+  $("#sIdeas").textContent = ideas.length;
+
+  $("#ideasBox").innerHTML = ideas.length
+    ? ideas.map(i => `<span class="idea-tag">${escapeHtml(i.word)}</span>`).join("")
+    : `<span style="color:var(--mute);font-size:14px">No ideas lit yet.</span>`;
+
+  renderList();
+}
+
+function renderList() {
+  const items = currentStatus ? allItems.filter(x => x.status === currentStatus) : allItems;
+  const list = $("#list");
+  if (!items.length) {
+    list.innerHTML = `<div class="card" style="color:var(--mute)">No enquiries in this view.</div>`;
+    return;
+  }
+
+  const statuses = ["new", "contacted", "quoted", "in_progress", "completed", "archived"];
+  list.innerHTML = items.map(item => `
+    <article class="card item" data-id="${escapeHtml(item.id)}">
+      <div class="top">
+        <div>
+          <span class="ref">${escapeHtml(item.refId || item.id)}</span>
+          <strong style="margin-left:10px;font-size:18px;font-weight:500">${escapeHtml(item.name)}</strong>
+          <span style="margin-left:8px;color:var(--mute)">— ${escapeHtml(item.service)}</span>
+        </div>
+        <span style="font-size:13px;color:var(--mute)">${item.createdAt ? new Date(item.createdAt).toLocaleString() : ""}</span>
+      </div>
+      <div class="meta">
+        <span>Email: <a href="mailto:${escapeHtml(item.email)}" style="color:var(--ink)">${escapeHtml(item.email)}</a></span>
+        <span>Phone/WA: ${escapeHtml(item.phone)}</span>
+        <span>Budget: ${escapeHtml(item.customBudget || item.budget || "Not sure yet")}</span>
+        ${item.deadline ? `<span>Deadline: ${escapeHtml(item.deadline)}</span>` : ""}
+        ${item.litIdea ? `<span>Lit Idea: <strong style="color:#ffd08a">${escapeHtml(item.litIdea)}</strong></span>` : ""}
+      </div>
+      ${item.refs ? `<div style="font-size:13px;color:var(--mute)">Refs: ${escapeHtml(item.refs)}</div>` : ""}
+      <p class="desc">${escapeHtml(item.desc)}</p>
+      <div class="actions">
+        <select class="stSel">
+          ${statuses.map(s => `<option value="${s}" ${item.status === s ? "selected" : ""}>${s.replace("_", " ").toUpperCase()}</option>`).join("")}
+        </select>
+        <input class="notesInp" value="${escapeHtml(item.notes || "")}" placeholder="Internal studio notes...">
+        <button class="btn g saveBtn" type="button">Save</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+$("#list").addEventListener("click", async e => {
+  const btn = e.target.closest(".saveBtn");
+  if (!btn) return;
+  const card = btn.closest(".item");
+  const id = card.dataset.id;
+  const status = card.querySelector(".stSel").value;
+  const notes = card.querySelector(".notesInp").value;
+  btn.disabled = true;
+  btn.textContent = "Saving...";
+  try {
+    const res = await api("/api/enquiries", {
+      method: "PATCH",
+      body: JSON.stringify({ id, status, notes })
+    });
+    const idx = allItems.findIndex(x => x.id === id);
+    if (idx >= 0) allItems[idx] = res.enquiry;
+    btn.textContent = "Saved";
+    setTimeout(() => { btn.textContent = "Save"; btn.disabled = false; }, 1200);
+  } catch (err) {
+    alert(err.message);
+    btn.textContent = "Save";
+    btn.disabled = false;
+  }
+});
+
+$("#filters").addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  $("#filters").querySelectorAll(".chip").forEach(c => c.classList.remove("on"));
+  chip.classList.add("on");
+  currentStatus = chip.dataset.st;
+  renderList();
+});
+
+$("#refreshBtn").addEventListener("click", () => loadDesk().catch(err => alert(err.message)));
+
+$("#loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("#loginErr").textContent = "";
+  const key = $("#keyInput").value.trim();
+  sessionStorage.setItem(STORAGE_KEY, key);
+  try {
+    await loadDesk();
+    $("#loginView").hidden = true;
+    $("#deskView").hidden = false;
+    $("#logoutBtn").hidden = false;
+  } catch (err) {
+    sessionStorage.removeItem(STORAGE_KEY);
+    $("#loginErr").textContent = err.message || "Invalid key";
+  }
+});
+
+$("#logoutBtn").addEventListener("click", () => {
+  sessionStorage.removeItem(STORAGE_KEY);
+  location.reload();
+});
+
+if (getKey()) {
+  loadDesk().then(() => {
+    $("#loginView").hidden = true;
+    $("#deskView").hidden = false;
+    $("#logoutBtn").hidden = false;
+  }).catch(() => sessionStorage.removeItem(STORAGE_KEY));
+}
+</script>
+</body>
+</html>
